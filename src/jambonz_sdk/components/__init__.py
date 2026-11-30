@@ -23,6 +23,9 @@ from jambonz_sdk._models._generated.components.recognizer_assemblyAiOptions impo
     AssemblyaiRecognizerOptions,
 )
 from jambonz_sdk._models._generated.components.recognizer_awsOptions import AwsRecognizerOptions
+from jambonz_sdk._models._generated.components.recognizer_azureopenaiOptions import (
+    AzureOpenaiRecognizerOptions,
+)
 from jambonz_sdk._models._generated.components.recognizer_azureOptions import AzureRecognizerOptions
 from jambonz_sdk._models._generated.components.recognizer_customOptions import (
     CustomRecognizerOptions,
@@ -33,9 +36,11 @@ from jambonz_sdk._models._generated.components.recognizer_deepgramOptions import
 from jambonz_sdk._models._generated.components.recognizer_elevenlabsOptions import (
     ElevenlabsRecognizerOptions,
 )
+from jambonz_sdk._models._generated.components.recognizer_giggyOptions import GiggyRecognizerOptions
 from jambonz_sdk._models._generated.components.recognizer_gladiaOptions import (
     GladiaRecognizerOptions,
 )
+from jambonz_sdk._models._generated.components.recognizer_gnaniOptions import GnaniRecognizerOptions
 from jambonz_sdk._models._generated.components.recognizer_googleOptions import (
     GoogleRecognizerOptions,
 )
@@ -46,6 +51,16 @@ from jambonz_sdk._models._generated.components.recognizer_houndifyOptions import
     HoundifyRecognizerOptions,
 )
 from jambonz_sdk._models._generated.components.recognizer_ibmOptions import IbmRecognizerOptions
+from jambonz_sdk._models._generated.components.recognizer_inworldOptions import (
+    InworldRecognizerOptions,
+)
+from jambonz_sdk._models._generated.components.recognizer_kugelaudioOptions import (
+    KugelaudioRecognizerOptions,
+)
+from jambonz_sdk._models._generated.components.recognizer_metaOptions import MetaRecognizerOptions
+from jambonz_sdk._models._generated.components.recognizer_mistralOptions import (
+    MistralRecognizerOptions,
+)
 from jambonz_sdk._models._generated.components.recognizer_modulateOptions import (
     ModulateRecognizerOptions,
 )
@@ -54,6 +69,16 @@ from jambonz_sdk._models._generated.components.recognizer_nvidiaOptions import (
 )
 from jambonz_sdk._models._generated.components.recognizer_openaiOptions import (
     OpenaiRecognizerOptions,
+)
+from jambonz_sdk._models._generated.components.recognizer_paxaOptions import PaxaRecognizerOptions
+from jambonz_sdk._models._generated.components.recognizer_saidwireOptions import (
+    SaidwireRecognizerOptions,
+)
+from jambonz_sdk._models._generated.components.recognizer_sarvamOptions import (
+    SarvamRecognizerOptions,
+)
+from jambonz_sdk._models._generated.components.recognizer_smallestaiOptions import (
+    SmallestAiRecognizerOptions,
 )
 from jambonz_sdk._models._generated.components.recognizer_sonioxOptions import (
     SonioxRecognizerOptions,
@@ -76,6 +101,7 @@ __all__ = [
     "AssemblyaiRecognizerOptions",
     "Auth",
     "AwsRecognizerOptions",
+    "AzureOpenaiRecognizerOptions",
     "AzureRecognizerOptions",
     "BargeIn",
     "BidirectionalAudio",
@@ -83,19 +109,29 @@ __all__ = [
     "DeepgramRecognizerOptions",
     "ElevenlabsRecognizerOptions",
     "FillerNoise",
+    "GiggyRecognizerOptions",
     "GladiaRecognizerOptions",
+    "GnaniRecognizerOptions",
     "GoogleRecognizerOptions",
     "GradiumRecognizerOptions",
     "Handoff",
     "Hangup",
     "HoundifyRecognizerOptions",
     "IbmRecognizerOptions",
+    "InworldRecognizerOptions",
+    "KugelaudioRecognizerOptions",
     "LlmBaseProperties",
     "McpServer",
+    "MetaRecognizerOptions",
+    "MistralRecognizerOptions",
     "ModulateRecognizerOptions",
     "NvidiaRecognizerOptions",
     "OpenaiRecognizerOptions",
+    "PaxaRecognizerOptions",
     "Recognizer",
+    "SaidwireRecognizerOptions",
+    "SarvamRecognizerOptions",
+    "SmallestAiRecognizerOptions",
     "SonioxRecognizerOptions",
     "SpeechmaticsRecognizerOptions",
     "Synthesizer",
