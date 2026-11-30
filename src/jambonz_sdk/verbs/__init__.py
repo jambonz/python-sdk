@@ -30,12 +30,15 @@ from jambonz_sdk._models._generated.verbs.leave import Leave
 from jambonz_sdk._models._generated.verbs.listen import Listen
 from jambonz_sdk._models._generated.verbs.llm import LLM
 from jambonz_sdk._models._generated.verbs.message import Message
+from jambonz_sdk._models._generated.verbs.nova_s2s import AmazonNovaSonicS2S
 from jambonz_sdk._models._generated.verbs.openai_s2s import OpenaiS2S
 from jambonz_sdk._models._generated.verbs.pause import Pause
+from jambonz_sdk._models._generated.verbs.phonic_s2s import PhonicS2S
 from jambonz_sdk._models._generated.verbs.play import Play
 from jambonz_sdk._models._generated.verbs.qwen_s2s import QwenS2S
 from jambonz_sdk._models._generated.verbs.redirect import Redirect
 from jambonz_sdk._models._generated.verbs.rest_dial import RestDial
+from jambonz_sdk._models._generated.verbs.rime_s2s import RimePrismS2S
 from jambonz_sdk._models._generated.verbs.room import Room
 from jambonz_sdk._models._generated.verbs.s2s import S2S
 from jambonz_sdk._models._generated.verbs.say import Say
@@ -52,6 +55,7 @@ from jambonz_sdk._models._generated.verbs.voicelive_s2s import AzureVoiceLiveS2S
 __all__ = [
     "Agent",
     "Alert",
+    "AmazonNovaSonicS2S",
     "Answer",
     "AzureVoiceLiveS2S",
     "Conference",
@@ -74,10 +78,12 @@ __all__ = [
     "Message",
     "OpenaiS2S",
     "Pause",
+    "PhonicS2S",
     "Play",
     "QwenS2S",
     "Redirect",
     "RestDial",
+    "RimePrismS2S",
     "Room",
     "S2S",
     "Say",
