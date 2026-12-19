@@ -17,7 +17,7 @@ env_vars = {
     "OPENAI_MODEL": {
         "type": "string",
         "description": "OpenAI model to use",
-        "default": "gpt-4.1-mini",
+        "default": "gpt-6-luna",
     },
     "SYSTEM_PROMPT": {
         "type": "string",
@@ -35,7 +35,7 @@ async def main():
     async def handle_session(session):
         # Read env vars from session data
         ev = session.data.get("env_vars", {})
-        model = ev.get("OPENAI_MODEL", "gpt-4.1-mini")
+        model = ev.get("OPENAI_MODEL", "gpt-6-luna")
         system_prompt = ev.get("SYSTEM_PROMPT", env_vars["SYSTEM_PROMPT"]["default"])
 
         print(f"New call: {session.call_sid} from {session.from_}")
