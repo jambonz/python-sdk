@@ -367,7 +367,7 @@ jambonz.say(text="Welcome.").gather(
 session.agent(
     stt={"vendor": "deepgram", "language": "en-US"},
     tts={"vendor": "cartesia", "voice": "sonic-english"},
-    llm={"vendor": "openai", "model": "gpt-4o", "llmOptions": {
+    llm={"vendor": "openai", "model": "gpt-6-luna", "llmOptions": {
         "messages": [{"role": "system", "content": "You are a helpful assistant."}]
     }},
     turnDetection="krisp",
