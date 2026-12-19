@@ -262,6 +262,54 @@ class VerbBuilder:
         """
         ...
 
+    def nova_s2s(
+        self, arg: Any = ..., /,
+        **kwargs: Any,
+    ) -> Self:
+        """Connect caller to Amazon Nova Sonic for real-time voice conversation.
+
+        Required: llmOptions, vendor
+
+        Args:
+            arg: a typed model instance or a dict payload (alternative to kwargs).
+
+        Returns:
+            self for chaining.
+        """
+        ...
+
+    def phonic_s2s(
+        self, arg: Any = ..., /,
+        **kwargs: Any,
+    ) -> Self:
+        """Connect caller to Phonic for real-time voice conversation.
+
+        Required: llmOptions, vendor
+
+        Args:
+            arg: a typed model instance or a dict payload (alternative to kwargs).
+
+        Returns:
+            self for chaining.
+        """
+        ...
+
+    def rime_s2s(
+        self, arg: Any = ..., /,
+        **kwargs: Any,
+    ) -> Self:
+        """Connect caller to Rime Prism for real-time voice conversation.
+
+        Required: llmOptions, vendor
+
+        Args:
+            arg: a typed model instance or a dict payload (alternative to kwargs).
+
+        Returns:
+            self for chaining.
+        """
+        ...
+
     def s2s(
         self, arg: Any = ..., /,
         **kwargs: Any,
@@ -371,10 +419,11 @@ class VerbBuilder:
         actionHook: Any = ...,
         eventHook: Any = ...,
         toolHook: Any = ...,
-        greeting: bool = ...,
+        greeting: bool | str = ...,
         earlyGeneration: bool = ...,
         speak: bool = ...,
         speechCleanup: bool = ...,
+        emotion: dict[str, Any] = ...,
         noiseIsolation: Any = ...,
         mcpServers: list[Any] = ...,
         handoff: Any = ...,
@@ -399,10 +448,11 @@ class VerbBuilder:
             actionHook: Any
             eventHook: Any
             toolHook: Any
-            greeting: bool
+            greeting: bool | str
             earlyGeneration: bool
             speak: bool
             speechCleanup: bool
+            emotion: dict[str, Any]
             noiseIsolation: Any
             mcpServers: list[Any]
             handoff: Any

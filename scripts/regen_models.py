@@ -231,13 +231,23 @@ def rewrite_basemodel_to_jambonz(source: str) -> str:
     # ruff-format leaves it alone.
     lines = new_source.splitlines(keepends=True)
     import_line = "from jambonz_sdk._models.base import JambonzModel\n"
-    insert_at = 0
-    for i, line in enumerate(lines):
-        if line.startswith(("from ", "import ")):
-            insert_at = i + 1
-    # Preserve a blank line between imports and code if present.
-    lines.insert(insert_at, import_line)
+    lines.insert(_after_last_import(lines), import_line)
     return "".join(lines)
+
+
+def _after_last_import(lines: list[str]) -> int:
+    """Index just past the last top-level import, including a parenthesized
+    multi-line one (``from .verbs import (`` ... ``)``)."""
+    insert_at = 0
+    i = 0
+    while i < len(lines):
+        if lines[i].startswith(("from ", "import ")):
+            if lines[i].rstrip().endswith("("):
+                while i < len(lines) and not lines[i].startswith(")"):
+                    i += 1
+            insert_at = i + 1
+        i += 1
+    return insert_at
 
 
 def _rewrite_pydantic_import(import_list: str, drop: set[str]) -> str:
@@ -303,11 +313,7 @@ def apply_class_validators(output_dir: Path) -> None:
 
         if import_line and import_line not in source:
             lines = source.splitlines(keepends=True)
-            insert_at = 0
-            for i, line in enumerate(lines):
-                if line.startswith(("from ", "import ")):
-                    insert_at = i + 1
-            lines.insert(insert_at, import_line + "\n")
+            lines.insert(_after_last_import(lines), import_line + "\n")
             source = "".join(lines)
 
         # Append the validator body at the end of the target class. The
@@ -416,11 +422,7 @@ def apply_nested_overrides(output_dir: Path) -> None:
         if import_line not in head:
             # Insert after the last existing import line in head.
             head_lines = head.splitlines(keepends=True)
-            insert_at = 0
-            for i, line in enumerate(head_lines):
-                if line.startswith(("from ", "import ")):
-                    insert_at = i + 1
-            head_lines.insert(insert_at, import_line)
+            head_lines.insert(_after_last_import(head_lines), import_line)
             head = "".join(head_lines)
 
         path.write_text(head + new_body + tail)

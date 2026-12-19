@@ -57,7 +57,10 @@ def resolve_type(spec_type) -> str:
     if isinstance(spec_type, list):
         return "list[Any]"
     if isinstance(spec_type, dict):
-        return TYPE_MAP.get(spec_type.get("type", ""), "Any")
+        t = spec_type.get("type", "")
+        if isinstance(t, list):  # JSON Schema union, e.g. ["boolean", "string"]
+            return resolve_type("|".join(t))
+        return TYPE_MAP.get(t, "Any")
     return "Any"
 
 
